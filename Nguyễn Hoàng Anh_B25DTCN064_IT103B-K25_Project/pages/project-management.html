@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Dự Án</title>
+    <link rel="stylesheet" href="../css/project-management.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h2>Quản Lý Dự Án</h2>
+        <nav>
+            <a href="../pages/project-management.html" class="active">Dự Án</a>
+            <a href="../pages/task-management.html">Nhiệm Vụ của tôi</a>
+            <a href="#" onclick="showModal('logout')">Đăng Xuất</a>
+        </nav>
+    </header>
+
+
+    <main class="container">
+
+        <div class="card">
+
+            <h3>Quản Lý Dự Án Nhóm</h3>
+
+            <div class="top-bar">
+                <button class="btn btn-primary" onclick="showModal('add')">+ Thêm Dự Án</button>
+                <input type="text" placeholder="Tìm kiếm dự án" oninput="searchProject()">
+            </div>
+
+            <h4>Danh Sách Dự Án</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Dự Án</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="pagination">
+            <span class="disabled">&lt;</span>
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>&gt;</span>
+        </div>
+
+
+        <div class="modal add">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3>Thêm dự án</h3>
+                    <span class="close" onclick="cancelModal()">&times;</span>
+                </div>
+
+                <div class="modal-body">
+
+                    <label>Tên dự án</label>
+                    <input type="text" id="addProjectName" placeholder="Nhập tên dự án">
+                    <p class="error error-projectName"></p>
+
+                    <label>Mô tả dự án</label>
+                    <textarea id="addProjectDesc" placeholder="Nhập mô tả"></textarea>
+                    <p class="error error-projectDesc"></p>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-cancel" onclick="cancelModal()">Hủy</button>
+                    <button class="btn btn-primary" onclick="addProject()">Lưu</button>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="modal edit">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3>Sửa dự án</h3>
+                    <span class="close" onclick="cancelModal()">&times;</span>
+                </div>
+
+                <div class="modal-body">
+
+                    <label>Tên dự án</label>
+                    <input type="text" id="editProjectName" placeholder="Nhập tên dự án">
+                    <p class="error error-projectName"></p>
+
+                    <label>Mô tả dự án</label>
+                    <textarea id="editProjectDesc" placeholder="Nhập mô tả"></textarea>
+                    <p class="error error-projectDesc"></p>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-cancel" onclick="cancelModal()">Hủy</button>
+                    <button class="btn btn-primary" onclick="editProject()">Lưu</button>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="modal delete">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3>Xóa dự án</h3>
+                    <span class="close" onclick="cancelModal()">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn xóa dự án này?</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-cancel" onclick="cancelModal()">Hủy</button>
+                    <button class="btn btn-delete" onclick="deleteProject()">Xóa</button>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="modal logout">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h3>Xác nhận đăng xuất</h3>
+                    <span class="close" onclick="cancelModal()">&times;</span>
+                </div>
+
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn đăng xuất không?</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-cancel" onclick="cancelModal()">Hủy</button>
+                    <button class="btn btn-delete" onclick="logout()">Xác nhận</button>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2025 Quản Lý Dự Án Nhóm. All rights reserved.
+    </footer>
+
+    <script src="../js/project-management.js"></script>
+
+</body>
+
+</html>
